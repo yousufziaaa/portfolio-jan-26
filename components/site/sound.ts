@@ -1,5 +1,5 @@
 /**
- * Interface sound, synthesised with Web Audio so there are no files to load.
+ * Interface sound, synthesised with Web Audio, plus one background track.
  * Off until the visitor turns it on (browsers only allow audio after a
  * gesture anyway); the choice is remembered.
  *
@@ -33,6 +33,60 @@ function audio() {
   return ctx;
 }
 
+// Background music, looped softly while sound is on. An <audio> element
+// streams it (nothing downloads until sound is turned on) and feeds Web
+// Audio, so the level and the fades work on iPhone too, which ignores an
+// element's own volume. It skips the clicks' low-pass.
+const MUSIC_SRC = "/sounds/tamasha-khumaariyan.m4a";
+const MUSIC_LEVEL = 0.25; // soft background, well under the clicks
+const MUSIC_FADE = 0.8; // seconds
+// The track's first 15s are skipped, on the first play and every loop.
+const MUSIC_START = 15;
+let music: HTMLAudioElement | null = null;
+let musicGain: GainNode | null = null;
+
+function fadeMusic(to: number) {
+  if (!ctx || !musicGain) return;
+  const g = musicGain.gain;
+  const now = ctx.currentTime;
+  g.cancelScheduledValues(now);
+  g.setValueAtTime(g.value, now);
+  g.linearRampToValueAtTime(to, now + MUSIC_FADE);
+}
+
+function startMusic() {
+  if (document.hidden) return;
+  const c = audio();
+  if (!music) {
+    // #t= starts playback there; looping is done by hand so each pass
+    // comes back to MUSIC_START rather than to the top.
+    const m = (music = new Audio(`${MUSIC_SRC}#t=${MUSIC_START}`));
+    m.addEventListener("ended", () => {
+      m.currentTime = MUSIC_START;
+      m.play().catch(() => {});
+    });
+    musicGain = c.createGain();
+    musicGain.gain.value = 0;
+    c.createMediaElementSource(music).connect(musicGain).connect(c.destination);
+  }
+  if (c.state !== "running") c.resume().catch(() => {});
+  music.play().catch(() => {});
+  fadeMusic(MUSIC_LEVEL);
+}
+
+function stopMusic(fade = true) {
+  if (!music) return;
+  const m = music;
+  if (!fade) {
+    m.pause();
+    return;
+  }
+  fadeMusic(0);
+  window.setTimeout(() => {
+    if (!enabled || document.hidden) m.pause();
+  }, MUSIC_FADE * 1000 + 50);
+}
+
 // Play now if audio is running, otherwise once it has resumed (the first
 // click after a reload, or Safari suspending it in the background).
 function play(fn: (c: AudioContext) => void) {
@@ -51,15 +105,29 @@ export function initSound() {
     enabled = localStorage.getItem(KEY) === "on";
   } catch {}
   listeners.forEach((l) => l(enabled));
-  // If sound was left on, the first click or key press unlocks it again.
+  // If sound was left on, the first click or key press unlocks it again
+  // (a click rather than pointerdown: on touch screens only the tap's end
+  // counts as a gesture that may start audio).
   const unlock = () => {
-    if (enabled) audio().resume();
-    window.removeEventListener("pointerdown", unlock);
-    window.removeEventListener("keydown", unlock);
+    if (enabled) {
+      audio().resume();
+      startMusic();
+    }
+    window.removeEventListener("click", unlock, true);
+    window.removeEventListener("keydown", unlock, true);
   };
-  window.addEventListener("pointerdown", unlock);
-  window.addEventListener("keydown", unlock);
+  window.addEventListener("click", unlock, true);
+  window.addEventListener("keydown", unlock, true);
+  // No music from a background tab.
+  if (!watchingVisibility) {
+    watchingVisibility = true;
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) stopMusic(false);
+      else if (enabled && music) startMusic();
+    });
+  }
 }
+let watchingVisibility = false;
 
 /** Call from a click handler: the click is the gesture that unlocks audio. */
 export function setSound(on: boolean) {
@@ -70,7 +138,8 @@ export function setSound(on: boolean) {
   if (on) {
     audio();
     tick(1);
-  }
+    startMusic();
+  } else stopMusic();
   listeners.forEach((l) => l(on));
 }
 
