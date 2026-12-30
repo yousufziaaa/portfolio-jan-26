@@ -30,9 +30,9 @@ export const PLACES: Place[] = [
   ...visibleWork
     .filter((w) => SPOTS[w.slug])
     .map((w) => ({ id: w.slug, path: `/projects/${w.slug}`, label: w.title, action: `Open ${w.title}`, colour: COMPANY[w.slug], ...SPOTS[w.slug] })),
-  { id: "lab", path: "/lab", label: "Lab", action: "Look round the lab", colour: "#ff8fc1", stand: [-6.5, -2], face: 220, turn: 262, look: [-8.4, 1.8, -3.1] },
-  ...labProjects.map((p) => ({ id: p.slug, path: p.href, label: p.title, action: `Open ${p.title}`, colour: "#ffe066", stand: [-8.4, 3.2] as [number, number], face: 235, turn: 205, look: [-9.1, 1.7, 1] as [number, number, number] })),
-  { id: "about", path: "/about", label: "About", action: "About Yousuf", colour: "#9fdcff", stand: [7.3, -1.2], face: 90, turn: 75, look: [9.7, 2, 0.3] },
+  { id: "lab", path: "/lab", label: "Lab", action: "Look round the lab", colour: "#ff8fc1", stand: [-8.45, -0.9], face: 220, turn: 190, look: [-8.4, 1.8, -3.1] },
+  ...labProjects.map((p) => ({ id: p.slug, path: p.href, label: p.title, action: `Open ${p.title}`, colour: "#ffe066", stand: [-8.25, 2.85] as [number, number], face: 235, turn: 205, look: [-9.1, 1.7, 1] as [number, number, number] })),
+  { id: "about", path: "/about", label: "About", action: "About Yousuf", colour: "#9fdcff", stand: [7.5, -0.35], face: 90, turn: 70, look: [9.7, 2, 0.3] },
 ];
 
 export const placeAt = (path: string) => PLACES.find((p) => p.path === path);

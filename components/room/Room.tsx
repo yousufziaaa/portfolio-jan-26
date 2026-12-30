@@ -32,7 +32,7 @@ function coverFor(kind: "none" | "sheet" | "card" | "full"): Cover {
   const w = window.innerWidth;
   const none = { right: 0, bottom: 0, left: 0 };
   if (kind === "none" || kind === "full") return none;
-  if (w < 860) return { ...none, bottom: kind === "card" ? 0.52 : 0.66 };
+  if (w < 860 && window.innerHeight > w) return { ...none, bottom: kind === "card" ? 0.52 : 0.66 };
   return { ...none, right: Math.min(kind === "card" ? 440 : 680, w * (kind === "card" ? 0.4 : 0.54)) / w };
 }
 
@@ -157,9 +157,21 @@ export default function Room() {
       st.show(place, coverFor(kind));
       st.leaveHall();
     }
-    const fit = () => st.setCover(coverFor(kind));
+    // The action button sits in the middle of whatever part of the room is showing
+    const fit = () => {
+      const c = coverFor(kind);
+      st.setCover(c);
+      document.body.style.setProperty("--offer-x", `${((1 - c.right) / 2) * 100}%`);
+      if (c.bottom) document.body.style.setProperty("--offer-y", `calc(${c.bottom * 100}% + 8px)`);
+      else document.body.style.removeProperty("--offer-y");
+    };
+    fit();
     window.addEventListener("resize", fit);
-    return () => window.removeEventListener("resize", fit);
+    return () => {
+      window.removeEventListener("resize", fit);
+      document.body.style.removeProperty("--offer-x");
+      document.body.style.removeProperty("--offer-y");
+    };
     // `beat` only matters on the way in
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ready, place, slug, walking, kind, beats]);

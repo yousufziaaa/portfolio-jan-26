@@ -48,6 +48,8 @@ export class Stage {
   private cover: Cover = { right: 0, bottom: 0, left: 0 };
   private cam = { p: new THREE.Vector3(0, 7, 17), t: new THREE.Vector3(0, 1.6, -2), swing: 0, tilt: 0, set: false };
   private hall: Hall | null = null;
+  /** The room itself, out of sight while a hall is up. */
+  private home = new THREE.Group();
   private back: { at: [number, number]; turn: number } | null = null;
   private last = 0;
   private walked = false;
@@ -105,7 +107,8 @@ export class Stage {
 
   private build() {
     const { mat, field } = this.world;
-    const scene = this.engine.scene;
+    const scene = this.home;
+    this.engine.scene.add(scene);
     const { w, back, front } = B.ROOM;
     const mid = (back + front) / 2;
     scene.add(B.shell(mat));
@@ -318,6 +321,7 @@ export class Stage {
     this.raze();
     this.stop();
     this.raise(slug, beats);
+    this.home.visible = false;
     const colour = COMPANY[slug] ?? DEFAULT_PLATE;
     setAir({ a: [mixHex(colour, "#fff3da", 0.75), mixHex(colour, "#fff3da", 0.35), colour], b: [mixHex(colour, "#fff3da", 0.6), colour, CASE_GROUND[slug] ?? "#1f1e1b"], haze: 0.35 });
     this.player.place({ at: [this.hall!.x[at] - 2.1, HALL_Z - 0.9], turn: 150 });
@@ -332,6 +336,7 @@ export class Stage {
   leaveHall() {
     if (!this.hall) return;
     this.raze();
+    this.home.visible = true;
     this.stop();
     setAir(AIR);
     if (this.back) this.player.place(this.back);
