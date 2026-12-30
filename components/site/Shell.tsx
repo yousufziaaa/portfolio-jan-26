@@ -15,6 +15,7 @@ import {
 } from "react";
 import GeoField from "@/components/site/GeoField";
 import EdgeStrips from "@/components/site/Edges";
+import ModeSwitch from "@/components/mode/ModeSwitch";
 import { SHOW_WRITING } from "@/lib/flags";
 import { StarMark } from "@/components/site/Ornament";
 import { navFace, navType } from "@/components/site/type";
@@ -326,6 +327,7 @@ export default function Shell({
       {/* Top in the ground; bottom carries on the bumper's black, or the
           ground where there's no bumper. */}
       <EdgeStrips top={ground} bottom={bumper ? BLACK : ground} />
+      <ModeSwitch mode="playful" lifted={bumper} />
     </ShellContext.Provider>
   );
 }

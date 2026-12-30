@@ -68,3 +68,18 @@ export const links = [
   { label: "X", href: "https://twitter.com/yousufziaaa" },
   { label: "Research", href: "https://pubmed.ncbi.nlm.nih.gov/?term=Islam+YZ&cauthor_id=41027339" },
 ];
+
+/** The line under the name. A `{ company }` part is styled by each mode in its own way. */
+export const intro: (string | { company: string; label: string })[] = [
+  "Currently designing @ ",
+  { company: "latent", label: "Latent" },
+  ". In a past life, built tools at ",
+  { company: "nvidia", label: "Nvidia" },
+  ", design systems at ",
+  { company: "groq", label: "Groq" },
+  ", and growth at ",
+  { company: "phia", label: "Phia" },
+  " and ",
+  { company: "klarify", label: "Klarify" },
+  ".",
+];

@@ -5,7 +5,7 @@ import type { CSSProperties, ReactNode } from "react";
 import { useTintHandlers } from "@/components/site/Shell";
 import PageTitle from "@/components/site/PageTitle";
 import { COMPANY, DEFAULT_PLATE } from "@/components/site/palette";
-import { links, visibleWork } from "@/data/work";
+import { intro, links, visibleWork } from "@/data/work";
 
 /**
  * Home. One screen, no scroll. Each company is a colour plate with black
@@ -34,13 +34,12 @@ function Plate({ id, children }: { id: string; children: ReactNode }) {
  * One line of the work index: title, role, a dotted leader, dates. On hover
  * the title turns into the company's colour plate and the lattice lights.
  */
-function WorkLine({ slug, title, role, dates }: { slug: string; title: string; role: string; dates: string }) {
+export function Line({ href, title, role, dates, colour }: { href: string; title: string; role: string; dates: string; colour: string }) {
   const tint = useTintHandlers();
-  const colour = COMPANY[slug] ?? DEFAULT_PLATE;
   return (
     <li>
       <Link
-        href={`/projects/${slug}`}
+        href={href}
         {...tint(colour)}
         className="group flex items-baseline gap-3 py-[7px] text-[15px] outline-none"
         style={{ "--plate": colour } as CSSProperties}
@@ -62,9 +61,15 @@ function Home() {
       <PageTitle urdu="یوسف ضیاء">Yousuf Zia</PageTitle>
 
       <p className="mt-9 text-[15px] leading-[1.7] text-ink-2">
-        Currently designing @ <Plate id="latent">Latent</Plate>. In a past life, built tools at{" "}
-        <Plate id="nvidia">Nvidia</Plate>, design systems at <Plate id="groq">Groq</Plate>, and growth at{" "}
-        <Plate id="phia">Phia</Plate> and <Plate id="klarify">Klarify</Plate>.
+        {intro.map((part, i) =>
+          typeof part === "string" ? (
+            part
+          ) : (
+            <Plate key={i} id={part.company}>
+              {part.label}
+            </Plate>
+          ),
+        )}
       </p>
 
       <section className="mt-11">
@@ -73,7 +78,14 @@ function Home() {
         </h2>
         <ul>
           {visibleWork.map((w) => (
-            <WorkLine key={w.slug} slug={w.slug} title={w.title} role={w.role} dates={w.dateRange} />
+            <Line
+              key={w.slug}
+              href={`/projects/${w.slug}`}
+              title={w.title}
+              role={w.role}
+              dates={w.dateRange}
+              colour={COMPANY[w.slug] ?? DEFAULT_PLATE}
+            />
           ))}
         </ul>
       </section>

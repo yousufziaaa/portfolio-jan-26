@@ -42,3 +42,20 @@ export const shots = Array.from({ length: 10 }, (_, i) => ({
   src: `/playground-${i + 1}.png`,
   alt: `Still from past work, ${i + 1} of 10`,
 }));
+
+export const labIntro =
+  "I've been working on a lot of fun stuff in the lab recently. I'm still working on polishing them, but they'll be here soon :) In the meanwhile, here are some snippets from my work over the last few years.";
+
+/** Lab projects with their own page. */
+export const labProjects = [
+  {
+    slug: "folio",
+    title: "Folio",
+    role: "Designer and developer",
+    dateRange: "Sep '26 – now",
+    description: "An iPhone app I designed and built to keep track of books, starting from a photo of the cover.",
+    href: "/lab/folio",
+    image: "/lab/folio/og.png",
+    colour: "#e4482f",
+  },
+];

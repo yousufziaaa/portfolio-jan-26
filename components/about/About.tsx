@@ -4,7 +4,7 @@ import { useState, type ReactNode } from "react";
 import { useTintHandlers } from "@/components/site/Shell";
 import PageTitle from "@/components/site/PageTitle";
 import FadeImage from "@/components/site/FadeImage";
-import { photos } from "@/data/about";
+import { about, photos } from "@/data/about";
 import { DEFAULT_PLATE } from "@/components/site/palette";
 
 /**
@@ -92,32 +92,19 @@ export default function About({ previews = [] }: { previews?: (string | undefine
       <PageTitle urdu="تعارف">About</PageTitle>
 
       <div className="mt-9 space-y-5 text-[15px] leading-[1.65] text-ink-2">
-        <p>Thanks for taking the time to have a gander at my little corner of the internet :)</p>
-        <p>
-          I&apos;m Yousuf, a designer and engineer, and I studied engineering at the University of Waterloo. I&apos;ve
-          been designing since 2019, though the good stuff only really started in 2022. I&apos;ve had the immense
-          privilege of working at some incredible companies, surrounded by some of the most talented people.
-        </p>
-        <p>
-          Design takes up most of my waking (and sleeping) hours, but that&apos;s not all there is. Outside of Figma,
-          you&apos;ll likely find me{" "}
-          <Phrase id="kitchen" onShow={setShown}>
-            cheffing something up in the kitchen
-          </Phrase>{" "}
-          or{" "}
-          <Phrase id="games" onShow={setShown}>
-            playing board games with friends
-          </Phrase>
-          . If not, I&apos;m probably out{" "}
-          <Phrase id="camera" onShow={setShown}>
-            taking shots with my camera
-          </Phrase>{" "}
-          or{" "}
-          <Phrase id="away" onShow={setShown}>
-            exploring a new country
-          </Phrase>
-          .
-        </p>
+        {about.map((parts, i) => (
+          <p key={i}>
+            {parts.map((part, k) =>
+              typeof part === "string" ? (
+                part
+              ) : (
+                <Phrase key={k} id={part.photo} onShow={setShown}>
+                  {part.label}
+                </Phrase>
+              ),
+            )}
+          </p>
+        ))}
       </div>
 
       {/* Runs a little wider than the column on large screens. */}

@@ -18,3 +18,22 @@ export const photos: Photo[] = [
   { id: "camera", src: "/camera.JPG", caption: "behind the camera", alt: "A lit-up street at night", colour: "#9fdcff" },
   { id: "away", src: "/exploring.JPG", caption: "somewhere new", alt: "Red cliffs under a blue sky", colour: "#d4b8ff" },
 ];
+
+/** The About copy, shared by every mode. A `{ photo }` part points at one of the photos above. */
+export const about: (string | { photo: string; label: string })[][] = [
+  ["Thanks for taking the time to have a gander at my little corner of the internet :)"],
+  [
+    "I'm Yousuf, a designer and engineer, and I studied engineering at the University of Waterloo. I've been designing since 2019, though the good stuff only really started in 2022. I've had the immense privilege of working at some incredible companies, surrounded by some of the most talented people.",
+  ],
+  [
+    "Design takes up most of my waking (and sleeping) hours, but that's not all there is. Outside of Figma, you'll likely find me ",
+    { photo: "kitchen", label: "cheffing something up in the kitchen" },
+    " or ",
+    { photo: "games", label: "playing board games with friends" },
+    ". If not, I'm probably out ",
+    { photo: "camera", label: "taking shots with my camera" },
+    " or ",
+    { photo: "away", label: "exploring a new country" },
+    ".",
+  ],
+];

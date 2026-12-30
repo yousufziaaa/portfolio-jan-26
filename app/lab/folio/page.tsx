@@ -2,7 +2,9 @@ import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import EdgeStrips from "@/components/site/Edges";
+import ModeSwitch from "@/components/mode/ModeSwitch";
 import Colour from "@/components/folio/Colour";
+import Embed from "@/components/folio/Embed";
 import Hero from "@/components/folio/Hero";
 import Match from "@/components/folio/Match";
 import Pile, { type Stop } from "@/components/folio/Pile";
@@ -83,6 +85,8 @@ export default function FolioPage() {
     <div className={`${s.page} ${pen.variable}`}>
       <EdgeStrips top={PAPER} bottom={PAPER} />
       <Pile stops={STOPS} />
+      <Embed />
+      <ModeSwitch look="simple" />
 
       <main>
         <header id="folio" className={s.head}>

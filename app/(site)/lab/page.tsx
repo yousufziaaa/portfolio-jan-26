@@ -1,7 +1,8 @@
 import FadeImage from "@/components/site/FadeImage";
 import { preview } from "@/lib/placeholders";
 import PageTitle from "@/components/site/PageTitle";
-import { shots } from "@/data/lab";
+import { Line } from "@/components/home/Landing";
+import { labIntro, labProjects, shots } from "@/data/lab";
 
 export const metadata = { title: "Lab" };
 
@@ -10,9 +11,16 @@ export default function LabPage() {
     <>
       <PageTitle urdu="تجربہ گاہ">Lab</PageTitle>
       <p className="mt-9 text-[15px] leading-[1.65] text-ink-2">
-        I&apos;ve been working on a lot of fun stuff in the lab recently. I&apos;m still working on polishing them, but
-        they&apos;ll be here soon :) In the meanwhile, here are some snippets from my work over the last few years.
+        {labIntro}
       </p>
+
+      <section aria-label="Projects" className="mt-10">
+        <ul>
+          {labProjects.map((p) => (
+            <Line key={p.slug} href={p.href} title={p.title} role={p.role} dates={p.dateRange} colour={p.colour} />
+          ))}
+        </ul>
+      </section>
 
       <section aria-label="Snippets" className="mt-10">
         <div className="grid grid-cols-2 gap-2">
