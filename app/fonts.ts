@@ -108,3 +108,12 @@ export const gloock = localFont({
   display: "swap",
   fallback: ["Georgia", "serif"],
 });
+
+// Nanum Pen Script (OFL), Latin only: the red pen notes on /lab/folio.
+export const pen = localFont({
+  src: [{ path: "../fonts/NanumPenScript-Latin.woff2", weight: "400", style: "normal" }],
+  variable: "--font-pen",
+  display: "swap",
+  preload: false,
+  fallback: ["Bradley Hand", "cursive"],
+});
