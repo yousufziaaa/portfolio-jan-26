@@ -35,7 +35,7 @@ export default function ModeSwitch({ mode, look = mode, lifted }: { mode?: Mode;
       {MODES.filter((m) => m !== "immersive" || !flat).map((m) => (
         <a
           key={m}
-          href={`${/^\/(simple|immersive)/.test(path) ? "/" : path}?mode=${m}`}
+          href={`${path.replace(/^\/(simple|immersive)/, "") || "/"}?mode=${m}`}
           rel="nofollow"
           aria-current={saved === m ? "true" : undefined}
           onClick={(e) => {

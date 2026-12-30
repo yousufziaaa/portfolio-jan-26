@@ -6,7 +6,7 @@
   --text-on: #252820;
   position: fixed;
   z-index: 60;
-  left: 50%;
+  left: var(--switch-x, 50%);
   bottom: calc(16px + var(--edge-bottom-h, 0px));
   transform: translateX(-50%);
   display: flex;
