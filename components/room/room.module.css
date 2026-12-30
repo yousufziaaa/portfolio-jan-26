@@ -43,7 +43,8 @@
 /* Read */
 .sheet { position: absolute; z-index: 10; inset: 0 0 0 auto; width: min(680px, 54vw); display: flex; flex-direction: column; background: var(--page); border-left: 4px solid var(--line); animation: in-right 0.32s cubic-bezier(0.23, 1, 0.32, 1); }
 .room .sheet:focus-visible, .room .comic:focus-visible { outline: none; }
-.sheet iframe { flex: 1; width: 100%; border: 0; background: #faf9f6; }
+/* Not quite opaque, or Chrome leaves out the canvas above it on narrow screens */
+.sheet iframe { flex: 1; width: 100%; border: 0; background: #faf9f6; opacity: 0.999; }
 .scroll { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; container-type: inline-size; }
 .title { padding: 56px 32px 24px; background: var(--c); }
 .title h1 { font-size: clamp(60px, 17cqw, 112px); line-height: 0.88; font-weight: 800; letter-spacing: -0.06em; color: #121212; margin-left: -0.04em; }

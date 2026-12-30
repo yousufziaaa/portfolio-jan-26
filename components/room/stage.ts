@@ -46,7 +46,7 @@ export class Stage {
   private hover: string | null = null;
   private open: Place | null = null;
   private cover: Cover = { right: 0, bottom: 0, left: 0 };
-  private cam = { p: new THREE.Vector3(0, 7, 17), t: new THREE.Vector3(0, 1.6, -2), swing: 0, tilt: 0, set: false };
+  private cam = { p: new THREE.Vector3(0, 7, 17), t: new THREE.Vector3(0, 1.6, -2), swing: 0, tilt: 0, rise: 0, set: false };
   private hall: Hall | null = null;
   /** The room itself, out of sight while a hall is up. */
   private home = new THREE.Group();
@@ -475,13 +475,16 @@ export class Stage {
     const hh = Math.tan((cam.fov * Math.PI) / 360) * dist;
     const side = new THREE.Vector3().subVectors(T, P).cross(new THREE.Vector3(0, 1, 0)).normalize();
     const shift = side.multiplyScalar((this.cover.right - this.cover.left) * hh * cam.aspect);
-    shift.y = -this.cover.bottom * hh;
+    shift.y = 0;
     P.add(shift);
     T.add(shift);
     const k = !this.cam.set || this.calm ? 1 : 1 - Math.exp(-dt * (this.open || this.hall ? 4.2 : 5));
     this.cam.set = true;
     this.cam.p.lerp(P, k);
     this.cam.t.lerp(T, k);
+    // Upwards it's the lens that shifts, not the camera, which would end up under the floor
+    this.cam.rise += (this.cover.bottom / 2 - this.cam.rise) * k;
+    cam.setViewOffset(cam.aspect, 1, 0, this.cam.rise, cam.aspect, 1);
     cam.position.copy(this.cam.p);
     cam.lookAt(this.cam.t);
     cam.updateMatrixWorld();
