@@ -76,7 +76,8 @@ export const PATTERN: Record<Section, number> = {
 export const PATTERN_NAMES = ["Star and cross", "Octagons", "Hexagons", "Lozenges"] as const;
 
 export function themeFor(path: string): Section {
-  if (path.startsWith("/projects")) return "case";
+  // Folio's privacy policy is long reading too.
+  if (path.startsWith("/projects") || path.startsWith("/folio")) return "case";
   if (path.startsWith("/writing")) return "writing";
   if (path.startsWith("/lab")) return "lab";
   if (path.startsWith("/about")) return "about";
