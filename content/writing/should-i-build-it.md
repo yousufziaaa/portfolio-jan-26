@@ -1,0 +1,21 @@
+---
+title: "Just because I can build it, should I?"
+date: "12/31/26"
+summary: "On restraint, the death of the canvas, and a coming soon page in the style of Sims city."
+---
+
+In an era when one can go from idea to MVP with just a few (hundred thousand) tokens, the question fundamentally changes from can I build this to should I build this?
+
+A few months ago [[how long?]], I was interviewing for a job at an agentic payment company. One of the most interesting interviews I’ve ever given (and a story for another day), but I distinctly remember saying that ‘just because we can build something doesn’t mean we need to’. My interviewer probed deeper, and I remember giving the example of Sora, OpenAI’s (now retired) AI generated video doomscrolling app. I mean come on, seriously?
+
+As someone who lives in the Valley (the location, not the hit sitcom from the 2010s), this is surprisingly a mindset you find not many people have. In fact, it often tends to be the exact opposite of this — ‘because we can build it, we should.’ Without disagreeing too heavily here, I’ll offer my input instead on how this translates to what I know - design.
+
+As a designer, I’ve found myself grappling with this more and more. Every single thing I could possibly dream of, can now be built in a matter of hours (less if my subagents parallelize properly). But does that mean I should build it all?
+
+When I was much earlier in my career, one of the core principles of design that I often struggled with was restraint. ‘Shouldn’t we show everything to the user at once?’ I would think. Then, I found myself going the other way. Hide everything and let the user discover it as they need it (also not ideal). But through this process, I learned the importance of restraint in design. Just because I can now build an animated scene in the style of Sims city that looks like a construction site and a user can navigate around and play with for a ‘coming soon / under construction page’ and from a technological standpoint, it’s absolutely insane I could have that thought while walking and pass it to Claude and have it be done and ready to merge by the time I reach my destination and iterate and optimize and come up with crazy new ideas and oh my god technology is so amazing, doesn’t really mean I should. In fact, I actually probably shouldn’t do that.
+
+If you ask me, it all comes back to the death of the canvas. Before, when we would design and build software, every single action we took, every rectangle we draw, every line of text added had to be thought through. There had to be intention, otherwise how would it appear on the page? But with AI, we no longer have that. Instead, I can say ‘Hey Claude, design an onboarding flow for me’ and suddenly I’m looking at an entire flow with visuals, text, actions, and animations. Had someone said to me ‘Hey Yousuf, design an onboarding flow for me’ would I have done the same? Maybe I would’ve paused to ask ‘what are you trying to communicate here?’, or ‘how many taps do you want the user to go through the flow in?’ But we don’t have that anymore. Instead, our starting point is now an artifact, and we work backwards to tweak, iterate and refine. But as we do so, it’s worth stopping and asking, would we be refining this if I had taken the first step? Or would it have just never existed (and maybe for the better)?
+
+But it’s hard, and though this opinion holds while I write this, I don’t know how long it will. Perhaps it’ll age like fine wine, or perhaps like Ontario milk (Ontario specifically because for some reason, milk in California seems to last for unnaturally long). And everyday, I find myself grappling with what the right path is. The truth is, I love building. I do find it incredible that I could prompt my way to this little universe in less than a day [[link to yousuf verse]]. Or that I can build a suite of apps (Folio, Podium, Tahreer), to serve as personal software for myself and my friends. Or that I can do X, Y or Z (not AI-generated text, just me literally trying to say that you can do ANYTHING now). But the question seems ever pervasive. Just because I can build it, should I?
+
+For now, I find myself leaning on restraint in my work and exploration in my free time.

@@ -8,7 +8,7 @@ export default function PageTitle({ children, urdu, aside }: { children: ReactNo
   return (
     <header className="flex items-baseline justify-between gap-6">
       <h1
-        className="text-[28px] font-semibold leading-[1.1] tracking-[-0.025em] text-ink"
+        className="text-balance text-[28px] font-semibold leading-[1.1] tracking-[-0.025em] text-ink"
         // Bricolage Grotesque by default; the type lab swaps --site-title.
         style={{ fontFamily: "var(--site-title, var(--font-bricolage))", fontVariationSettings: '"opsz" 48', fontSynthesis: "none" }}
       >

@@ -16,7 +16,7 @@ export default function Writing() {
 
       <RowList className="mt-12">
         {posts.map((p) => (
-          <Row key={p.slug} href={`/writing/${p.slug}`} title={p.title} meta={shortDate(p.date)} />
+          <Row key={p.slug} href={`/writing/${p.slug}`} title={p.title} note={p.summary} meta={shortDate(p.date)} />
         ))}
       </RowList>
     </>

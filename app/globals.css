@@ -159,6 +159,17 @@ html::-webkit-scrollbar {
   margin-bottom: 0.4rem;
 }
 
+.prose-writing > :last-child {
+  margin-bottom: 0;
+}
+/* A gap still to fill in, written [[like this]] in the markdown. */
+.prose-writing mark {
+  padding: 1px 5px;
+  border-radius: 3px;
+  background: #ffe066;
+  color: #121212;
+}
+
 /* Truck-art jhalar: each pendant sways a little on its own. */
 @keyframes jhalar-sway {
   from { transform: rotate(-3deg); }

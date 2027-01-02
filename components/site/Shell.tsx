@@ -222,7 +222,7 @@ export default function Shell({
         <nav
           ref={navRef}
           aria-label="Site"
-          className={`absolute z-20 flex items-baseline gap-[30px] ${navType}`}
+          className={`absolute z-20 flex items-baseline gap-[clamp(12px,5.5vw,30px)] ${navType}`}
           // Set in the title face so the nav and the name read as one sign;
           // kept inside the safe area in landscape.
           style={{

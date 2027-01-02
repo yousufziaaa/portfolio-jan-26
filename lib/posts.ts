@@ -10,6 +10,8 @@ export type PostMeta = {
   slug: string;
   title: string;
   date: string;
+  /** One line under the title on the index. */
+  summary?: string;
 };
 
 export type Post = PostMeta & {
@@ -27,9 +29,13 @@ export function getAllPosts(): PostMeta[] {
         slug,
         title: data.title as string,
         date: data.date as string,
+        summary: data.summary as string | undefined,
+        draft: data.draft === true,
       };
     })
-    .sort((a, b) => (a.date < b.date ? 1 : -1));
+    .filter((p) => !p.draft)
+    .map(({ draft, ...post }) => post)
+    .sort((a, b) => sortKey(b.date).localeCompare(sortKey(a.date)));
 }
 
 export async function getPost(slug: string): Promise<Post> {
@@ -40,8 +46,20 @@ export async function getPost(slug: string): Promise<Post> {
     slug,
     title: data.title as string,
     date: data.date as string,
-    contentHtml: processed.toString(),
+    summary: data.summary as string | undefined,
+    contentHtml: markGaps(processed.toString()),
   };
+}
+
+/** [[a note to self]] in a post shows as a highlighted gap, so it can't be missed before publishing. */
+function markGaps(contentHtml: string) {
+  return contentHtml.replace(/\[\[(.+?)\]\]/g, "<mark>$1</mark>");
+}
+
+/** "03/24/26" to "260324", so posts sort across years. */
+function sortKey(date: string) {
+  const [m, d, y] = date.split("/");
+  return `${y}${m}${d}`;
 }
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
